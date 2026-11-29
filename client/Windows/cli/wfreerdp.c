@@ -314,6 +314,11 @@ static INT_PTR CALLBACK studio_connect_proc(HWND hDlg, UINT msg, WPARAM wParam, 
 		case WM_COMMAND:
 			switch (LOWORD(wParam))
 			{
+				case IDC_STUDIO_USER:
+				case IDC_STUDIO_PASSWORD:
+					if (HIWORD(wParam) == EN_CHANGE)
+						CheckDlgButton(hDlg, IDC_STUDIO_SSO, BST_UNCHECKED);
+					break;
 				case IDOK:
 				{
 					char buffer[512] = WINPR_C_ARRAY_INIT;
